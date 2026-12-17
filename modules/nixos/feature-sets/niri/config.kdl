@@ -1,0 +1,90 @@
+spawn-at-startup "waybar"
+spawn-at-startup "awww-daemon"
+spawn-at-startup "mako"
+
+
+output "DP-3" {
+    mode "2560x1440@165.002"
+    scale 1
+}
+binds {
+    // Focus windows
+    Mod+Left  { focus-column-left; }
+    Mod+Right { focus-column-right; }
+    Mod+Up    { focus-window-up; }
+    Mod+Down  { focus-window-down; }
+
+    // Move windows
+    Mod+Ctrl+Left  { move-column-left; }
+    Mod+Ctrl+Right { move-column-right; }
+    Mod+Ctrl+Up    { move-window-up; }
+    Mod+Ctrl+Down  { move-window-down; }
+
+    // Floating
+    Mod+V { toggle-window-floating; }
+
+    // Fullscreen
+    Mod+F { fullscreen-window; }
+
+    // Move windows to workspaces
+    Mod+Ctrl+1 { move-column-to-workspace 1; }
+    Mod+Ctrl+2 { move-column-to-workspace 2; }
+    Mod+Ctrl+3 { move-column-to-workspace 3; }
+    Mod+Ctrl+4 { move-column-to-workspace 4; }
+    Mod+Ctrl+5 { move-column-to-workspace 5; }
+    Mod+Ctrl+6 { move-column-to-workspace 6; }
+    Mod+Ctrl+7 { move-column-to-workspace 7; }
+    Mod+Ctrl+8 { move-column-to-workspace 8; }
+    Mod+Ctrl+9 { move-column-to-workspace 9; }
+
+    // Terminal
+    Mod+T { spawn "@TERMINAL@"; }
+
+    // Application launcher
+    Mod+Space { spawn "fuzzel"; }
+
+    // Lock screen
+    Mod+L hotkey-overlay-title="Lock the Screen: hyprlock" { spawn-sh "exec ~/.config/niri/lock.sh"; }
+
+    Mod+Q { close-window;}
+}
+layout {
+
+    background-color "transparent"
+    gaps 12
+
+    border {
+        width 0.5
+        active-color "#89b4fa"
+        inactive-color "#45475a"
+    }
+
+    shadow {
+        on
+        softness 30
+        spread 5
+        offset x=0 y=4
+        color "#00000070"
+    }
+}
+
+window-rule {
+    geometry-corner-radius 18
+    clip-to-geometry true
+}
+
+window-rule {
+    match is-active=false
+    opacity 0.92
+}
+
+window-rule {
+    match app-id="kitty"
+    opacity 0.95
+}
+
+window-rule {
+    draw-border-with-background false
+}
+
+

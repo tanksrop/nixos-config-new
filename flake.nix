@@ -5,6 +5,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
+    import-tree.url = "github:denful/import-tree";
     zen-browser.url = "github:youwen5/zen-browser-flake";
     zen-browser.inputs.nixpkgs.follows = "nixpkgs";
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
@@ -18,36 +19,29 @@
     };
   };
 
-  outputs = inputs@{ self, nixpkgs, home-manager, zen-browser, spicetify-nix, pbs, pelican-panel, ... }:
+  outputs = inputs@{ nixpkgs, import-tree, ... }:
   let
-    system = "x86_64-linux";
+    nixosModules = import-tree ./modules/nixos;
+    homeModules = import-tree ./modules/home;
+
+    mkHost = name: nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      specialArgs = { inherit inputs; };
+      modules = [
+        (./hosts + "/${name}")
+        nixosModules
+        inputs.home-manager.nixosModules.home-manager
+        {
+          home-manager.sharedModules = [ homeModules ];
+          home-manager.extraSpecialArgs = { inherit inputs; };
+        }
+      ];
+    };
   in
   {
     nixosConfigurations = {
-      desktop = nixpkgs.lib.nixosSystem {
-        inherit system;
-
-        specialArgs = {
-          inherit self nixpkgs home-manager zen-browser spicetify-nix;
-          inputs = inputs;
-        };
-
-        modules = [
-          ./hosts/desktop
-          pbs.nixosModules.proxmox-backup-server
-          {
-            nixpkgs.overlays = [
-              pbs.overlays.default
-            ];
-
-            services.proxmox-backup-server = {
-              enable = true;
-              openFirewall = false;
-            };
-          }
-        ];
-      };
+      desktop = mkHost "desktop";
+      # vm = mkHost "vm"; # hardware-configuration.nix is missing fileSystems."/"
     };
   };
 }
-

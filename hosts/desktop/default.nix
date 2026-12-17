@@ -1,22 +1,19 @@
-{ config, pkgs, home-manager, ... }:
+{ ... }:
 
 {
   imports = [
     ./hardware-configuration.nix
     ../../profiles/desktop
-    ../../modules/hardware/nvidia
-    home-manager.nixosModules.home-manager
   ];
 
-  # Explicitly set allowUnfree at system level to ensure it's applied
-  nixpkgs.config.allowUnfree = true;
+  networking.hostName = "desktop";
+  system.stateVersion = "26.11";
+
+  # Host-specific hardware / services
+  my.hardware.nvidia.enable = true;
+  my.services.proxmox-backup.enable = true;
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.systemd-boot.configurationLimit = 30;
   boot.loader.efi.canTouchEfiVariables = true;
-
-  home-manager = {
-    useGlobalPkgs = true;
-    useUserPackages = true;
-  };
 }

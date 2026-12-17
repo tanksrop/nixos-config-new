@@ -1,67 +1,58 @@
-#Example File Structure  
+# Repo structure
 
-nixos-config/  
-├── flake.nix  
-├── flake.lock  
-├── README.md  
-│  
-├── hosts/          # list of hosts which import hardware-configuration.nix and if needed, hardware specific stuff such as nvidia or network drivers from modules/hardware and absolutely nothing else.  
-│   ├── laptop/  
-│   │   ├── default.nix  
-│   │   └── hardware-configuration.nix  
-│   ├── desktop/  
-│   │   ├── default.nix  
-│   │   └── hardware-configuration.nix  
-│   └── server/  
-│       └── default.nix  
-│  
-├── modules/  
-│   ├── common/			#global common configs  
-│   │   ├── default.nix  
-│   │   ├── core.nix - core cli tools such as fastfetch, git, wget etc...  
-│   │   ├── users.nix  
-│   │   └── nix.nix  
-│   │  
-│   ├── hardware/			#hardware specific configs such as specific graphics or networking drivers  
-│   │   ├── nvidia.nix  
-│   │   ├── amd.nix  
-│   │   └── intel.nix  
-│   │  
-│   ├── services/			#self explanatory, to enable/disable system services, may be useful on servers where the gui apps aren't needed  
-│   │   ├── ssh.nix  
-│   │   ├── docker.nix  
-│   │   ├── libvirt.nix  
-│   │   ├── bluetooth.nix  
-│   │   └── printing.nix  
-│   │  
-│   ├── feature-sets/				#app bundles/individual, import services from modules/services if required  
-│   │   ├── development-minimal.nix  
-│   │   └── development.nix  
-│   │   ├── gaming.nix  
-│   │   └── virtualization.nix  
-│   │   └── communication.nix  
-│   │   └── firefox.nix  
-│   │   └── plasma.nix  
-│   │   └── hyprland.nix  
-│   │  
-│   └── roles/				# role specifics, laptop power savings, desktop disabling power savings, server hardening  
-│       ├── laptop.nix  
-│       ├── desktop.nix  
-│       └── server.nix  
-│  
-├── profiles/              # profiles for hosts, define roles, services, feature sets and individual apps if needed, also include modules/core  
-│   ├── dev-machine.nix  
-│   └── gaming-machine.nix  
-│   └── hardened-server.nix  
-│   └── laptop.nix  
-│  
-├── scripts/				# scripts for automations on installs or maintenance  
-│   ├── install.sh  
-│   ├── disk-setup.sh  
-│   ├── generate-hardware-config.sh  
-│   └── utils.sh  
-│  
-└── docs/                  # optional but nice  
-    ├── structure.md  
-    ├── install.md  
-    └── modules.md
+```
+nixos-config/
+├── flake.nix                 # inputs + hosts only; auto-imports module trees
+├── flake.lock
+├── hosts/                    # host-specific hardware, boot, hostname, stateVersion
+│   ├── desktop/
+│   │   ├── default.nix
+│   │   └── hardware-configuration.nix
+│   └── vm/
+│       ├── default.nix
+│       └── hardware-configuration.nix
+├── profiles/                 # reusable bundles of option assignments (mkDefault)
+│   └── desktop/default.nix
+├── modules/
+│   ├── nixos/                # auto-imported into every NixOS host
+│   │   ├── common/           # core nix settings, users, networking, home-manager user
+│   │   ├── hardware/nvidia/
+│   │   ├── options/          # options for apps handled on the Home Manager side
+│   │   ├── apps/             # leaf modules: my.apps.<name>.enable
+│   │   ├── services/         # optional system services: my.services.<name>.enable
+│   │   └── feature-sets/     # bundles: my.features.<name>.enable, sets leaf mkDefaults
+│   └── home/                 # auto-imported as Home Manager sharedModules
+│       ├── base.nix
+│       ├── apps/             # kitty, fuzzel, waybar (read flags via osConfig)
+│       └── niri/             # niri user files/scripts and desktop tools
+└── docs/
+    └── structure.md
+```
+
+## Enabling / disabling
+
+- Every app or service has an independent `my.apps.<name>.enable` or
+  `my.services.<name>.enable` option.
+- Feature sets are presets: when enabled they set leaf options with
+  `lib.mkDefault true`.
+- Profiles set bundle options with `lib.mkDefault true`, so hosts can override
+  them with plain assignments.
+
+Examples:
+
+```nix
+# profile
+my.features.dev.enable = lib.mkDefault true;
+
+# host: dev on, AI off
+my.features.dev.ai.enable = false;      # or my.apps.llama-cpp.enable = false;
+
+# host: no dev bundle, just VS Code
+my.features.dev.enable = false;
+my.apps.vscode.enable = true;
+
+# host: switch terminal
+my.desktop.terminal = "alacritty";
+my.apps.kitty.enable = false;
+my.apps.alacritty.enable = true;        # after adding an alacritty leaf module
+```
