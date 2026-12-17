@@ -19,19 +19,44 @@
     
     # Additional utilities
     niri
-    swaylock-effects
+    hyprlock
+    jq
     
     # Original packages from your config
     grim
     slurp
     wl-clipboard
     swayidle
+
+    # Image processing for lock screen
+    imagemagick
+
+    # Brightness control
+    brightnessctl
+
     nautilus
     pulseaudio
     pavucontrol
     awww
     xwayland-satellite
   ];
+
+  services.swayidle = {
+    enable = true;
+    events = {
+      before-sleep = "sh -c 'exec ~/.config/niri/lock.sh'";
+    };
+    timeouts = [
+      {
+        timeout = 300; # 5 minutes
+        command = "sh -c 'exec ~/.config/niri/lock.sh'";
+      }
+      {
+        timeout = 600; # 10 minutes
+        command = "sh -c 'exec ~/.config/niri/lock.sh'";
+      }
+    ];
+  };
   
   # Set up environment variables for better visual experience
   home.sessionVariables = {

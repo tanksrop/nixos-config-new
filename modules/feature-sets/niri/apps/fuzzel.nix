@@ -6,26 +6,25 @@
         font = "JetBrains Mono 12";
         lines = 10;
         terminal = "kitty";
-        line-height = 32;
-        width = 500;
+        width = 45;
         height = 480;
         anchor = "center";
         margin = 20;
+        placeholder = "Type to search...";
       };
-      
-      category = {
-        font = "JetBrains Mono 11";
-        spacing = 12;
+
+      colors = {
+        background = "1e1e2ecc";
+        text = "cdd6f4ff";
+        selection = "89b4fa33";
+        selection-text = "1e1e2eff";
+        match = "89b4faff";
+        border = "89b4fa66";
       };
-      
-      item = {
-        font = "JetBrains Mono 11";
-        spacing = 10;
-        padding = 8;
-        margin = 4;
-        background = "#1e1e2e";
-        highlight-background = "#313244";
-        highlight-foreground = "#cdd6f4";
+
+      border = {
+        width = 1;
+        radius = 16;
       };
     };
   };

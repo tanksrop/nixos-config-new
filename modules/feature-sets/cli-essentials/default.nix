@@ -9,5 +9,7 @@
     fastfetch
     sl
     vim
+    jq
+    bun
   ];
 }

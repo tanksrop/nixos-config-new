@@ -1,5 +1,58 @@
 {
   "nodes": {
+    "flake-compat": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1767039857,
+        "narHash": "sha256-vNpUSpF5Nuw8xvDLj2KCwwksIbjua2LZCqhV1LNRDns=",
+        "owner": "NixOS",
+        "repo": "flake-compat",
+        "rev": "5edf11c44bc78a0d334f6334cdaf7d60d732daab",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "flake-compat",
+        "type": "github"
+      }
+    },
+    "gpu-unlock": {
+      "inputs": {
+        "gpu-unlock-src": "gpu-unlock-src",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793898322,
+        "narHash": "sha256-qoePzUZTwZPkogs/vDUoNemZpektRk0H5y+N32cbPLE=",
+        "owner": "JamDon2",
+        "repo": "gpu-unlock-nix",
+        "rev": "f2d598ac6ca7149b80b60215e0152225de6bc616",
+        "type": "github"
+      },
+      "original": {
+        "owner": "JamDon2",
+        "repo": "gpu-unlock-nix",
+        "type": "github"
+      }
+    },
+    "gpu-unlock-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793226676,
+        "narHash": "sha256-1KD/J1S1uyI5GGoTwQ1cU/sXeEKlG54exSvi6U+j73M=",
+        "owner": "Zagitta",
+        "repo": "gpu-unlock",
+        "rev": "7eb51bccae0a0b7e599e084d971170e9a1e82d0c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Zagitta",
+        "repo": "gpu-unlock",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -49,10 +102,33 @@
         "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
       }
     },
+    "pbs": {
+      "inputs": {
+        "flake-compat": "flake-compat",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794334338,
+        "narHash": "sha256-wMDEWdKbggOwTtdv8lkbT852OYDjo4UJ4DalZefgGi4=",
+        "owner": "AWildLeon",
+        "repo": "nixos-pbs",
+        "rev": "10b4fb95ccdb52109fef2305118bf0a47a801501",
+        "type": "github"
+      },
+      "original": {
+        "owner": "AWildLeon",
+        "repo": "nixos-pbs",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
+        "gpu-unlock": "gpu-unlock",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
+        "pbs": "pbs",
         "spicetify-nix": "spicetify-nix",
         "zen-browser": "zen-browser"
       }

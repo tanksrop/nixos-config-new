@@ -15,5 +15,6 @@
     ../../modules/feature-sets/gaming
     ../../modules/feature-sets/dev
     ../../modules/feature-sets/fonts
+    ../../modules/feature-sets/pelican
   ];
 }

@@ -20,10 +20,6 @@ in
   environment.etc."niri/config.kdl".source = ./config.kdl;
   programs.xwayland.enable = true;
 
-  # Enhanced Niri configuration
-  environment.systemPackages = with pkgs; [ 
-    swaylock-effects
-  ];
 
   services.displayManager.sddm = {
     enable = true;
