@@ -12,7 +12,12 @@ in
     programs.xwayland.enable = true;
 
     environment.etc."niri/config.kdl".text =
-      lib.replaceStrings [ "@TERMINAL@" ] [ config.my.desktop.terminal ]
+      lib.replaceStrings
+        [ "@TERMINAL@" "@MAKO@" ]
+        [
+          config.my.desktop.terminal
+          (lib.optionalString config.my.apps.mako.enable ''spawn-at-startup "mako"'')
+        ]
         (builtins.readFile ./config.kdl);
 
     services.displayManager.sddm = {
@@ -35,5 +40,6 @@ in
     my.apps.kitty.enable = lib.mkDefault true;
     my.apps.fuzzel.enable = lib.mkDefault true;
     my.apps.waybar.enable = lib.mkDefault true;
+    my.apps.mako.enable = lib.mkDefault true;
   };
 }

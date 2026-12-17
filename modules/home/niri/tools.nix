@@ -37,8 +37,7 @@ in
       # Brightness control
       brightnessctl
 
-      # Desktop apps / notifications
-      mako
+      # Desktop apps
       nautilus
       pavucontrol
       awww

@@ -1,6 +1,6 @@
 spawn-at-startup "waybar"
 spawn-at-startup "awww-daemon"
-spawn-at-startup "mako"
+@MAKO@
 
 
 output "DP-3" {
