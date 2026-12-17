@@ -35,8 +35,6 @@
         modules = [
           ./hosts/desktop
           pbs.nixosModules.proxmox-backup-server
-          pelican-panel.nixosModules.pelican-panel
-          pelican-panel.nixosModules.wings
           {
             nixpkgs.overlays = [
               pbs.overlays.default

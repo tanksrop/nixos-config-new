@@ -123,12 +123,33 @@
         "type": "github"
       }
     },
+    "pelican-panel": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793155934,
+        "narHash": "sha256-A9O7MmvRLq35Rk3ZFBRwUwmkfwQU5y0jZwHUVw8GDHE=",
+        "owner": "mpeterson2",
+        "repo": "nix-pelican-panel",
+        "rev": "014def0e6541a5e905f5213d89d49955a25501c2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mpeterson2",
+        "repo": "nix-pelican-panel",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "gpu-unlock": "gpu-unlock",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
         "pbs": "pbs",
+        "pelican-panel": "pelican-panel",
         "spicetify-nix": "spicetify-nix",
         "zen-browser": "zen-browser"
       }
